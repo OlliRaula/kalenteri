@@ -125,4 +125,11 @@ window.LOCATIONS = [
     lat: 60.447428,
     lng: 22.406945
   },
+  {
+    day: 8,
+    description: "Lennä Sibeliuksen siivin yli Tehtaanmäen. Hyvää suomalaisen musiikin päivää!",
+    endDay: 25,
+    lat: 60.450157,
+    lng: 22.404808
+  },
 ];
