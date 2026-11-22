@@ -119,4 +119,10 @@ window.LOCATIONS = [
     lat: 60.445626,
     lng: 22.396239
   },
+  {
+    day: 23,
+    description: "Tule katsomaan miten Kotimäen nalle viettää joulua ❤️",
+    lat: 60.447428,
+    lng: 22.406945
+  },
 ];
