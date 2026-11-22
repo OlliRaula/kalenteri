@@ -31,12 +31,14 @@
   const defaultIcon = new L.Icon.Default();
 
   function initMap() {
-    // Create map centered on Littoisten Verkatehdas with autoPan options
-    // Coordinates: N=6710372.038, E=247233.694 (ETRS-TM35FIN)
+    // Create map with autoPan options
     map = L.map('map', {
       autoPanOnFocus: true,
       autoPan: true
-    }).setView([60.4502, 22.4112], 15);
+    });
+
+    // Default view: fit every luukku (all days, regardless of visibility filters)
+    map.fitBounds(L.latLngBounds(locations.map(loc => [loc.lat, loc.lng])), { padding: [30, 30] });
 
     // Add OpenStreetMap tiles
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
