@@ -38,12 +38,6 @@ window.LOCATIONS = [
     lng: 22.40371
   },
   {
-    day: 12,
-    description: "Joulukatu",
-    lat: 60.453662,
-    lng: 22.418273
-  },
-  {
     day: 13,
     description: "Joulupuu.",
     lat: 60.443157,
@@ -131,5 +125,14 @@ window.LOCATIONS = [
     endDay: 25,
     lat: 60.450157,
     lng: 22.404808
+  },
+  {
+    day: 12,
+    image: "12.jpg",
+    description: "Arvoisat Litsalaiset ja Litsahenkiset!! 😍Tervetuloa tänään klo 17-19 yhteiseen joulutapahtumaan nauttimaan joulun tunnelmasta ☺️☺️ Tapahtumassa voit ostaa jouluisia tuotteita ja tutustua Liedon VPK:n kalustoon (jollei tule hälytysajoa). Ota mukaan oma lyhty, jos sellainen löytyy kaapinnurkasta.",
+    previewDescription: "Arvoisat Litsalaiset ja Litsahenkiset!! 😍 LA 12.12 klo 17-19 on tulossa perinteinen Litsalaisten yhteinen joulutapahtuma. Tervetuloa paikan päälle nauttimaan Joulun tunnelmasta tai samalla myymään omat villasukat tai vaikka joulupipareita. ☺️☺️",
+    endDay: 12,
+    lat: 60.448574,
+    lng: 22.404041
   },
 ];
