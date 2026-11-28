@@ -143,7 +143,7 @@ window.LOCATIONS = [
   },
   {
     day: 21,
-    description: "Hei sinä tonttu, onko vatsassasi tuoreen munkin mentävä monttu? Tule meidän kahvilaan, jouluisia herkkuja maistamaan🩷",
+    description: "Pieni joulu(piha)kahvila Bonbon toivottaa teidät sydämellisesti tervetulleeksi maistamaan paikan päälle herkullisia itsetehtyjä joulumunkkeja tai ostamaan niitä kotiin viemiseksi!🩷 \n\nTarjolla myös lämmintä glögiä ja kaakaota. \n\nLöydät värikkään kojumme, kun herkistät korvasi joulumusiikille ja seuraat kanelin ja kardemumman tuoksua sekä lyhtyjä🎅🏻🕯️saattaapa jossain vilahtaa joulupukkikin!\nOta suunnaksi Kalttassuo ja Metsärinne!\n\nKahvila on avoinna klo 17-19 \nMaksu käteisellä tai mobilepaylla\n(Tuotto käytetään lyhentämättömänä koiranpenturahastoon)\n\nTervetuloa!🩷 t. Tonttuveljekset 4v & 8v",
     previewDescription: "Pieni joulu(piha)kahvila Bonbon toivottaa teidät sydämellisesti tervetulleeksi maistamaan paikan päälle herkullisia itsetehtyjä joulumunkkeja tai ostamaan niitä kotiin viemiseksi!🩷 \n\nTarjolla myös lämmintä glögiä ja kaakaota. \n\nLöydät värikkään kojumme, kun herkistät korvasi joulumusiikille ja seuraat kanelin ja kardemumman tuoksua sekä lyhtyjä🎅🏻🕯️saattaapa jossain vilahtaa joulupukkikin!\nOta suunnaksi Kalttassuo ja Metsärinne!\n\nKahvila on avoinna klo 17-19 \nMaksu käteisellä tai mobilepaylla\n(Tuotto käytetään lyhentämättömänä koiranpenturahastoon)\n\nTervetuloa!🩷 t. Tonttuveljekset 4v & 8v",
     endDay: 21,
     lat: 60.448801,
