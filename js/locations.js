@@ -12,7 +12,7 @@ window.LOCATIONS = [
   },
   {
     day: 2,
-    description: "Törölän tonttu on taas saanut joulun laitettua ovellensa. Tule kurkkaamaan, miltä tontun ovi näyttää tänä jouluna.",
+    description: "🎄 Törölän tontun ovi – joulukalenterin luukku 2🎄\n\nAmmoisina aikoina vain vanhat petäjät hymisivät Littoistenjärven rantamilla. Tai no, ehkäpä pieni vanutuslaitos oli ollut paikalla jo 1700-luvulta saakka.\n\nJoka tapauksessa vuonna 1823 alettiin rakentaa isompia rakennelmia, kun Littoisten verkatehdas perustettiin. Siitä alkoi kasvaa ja kehittyä nykyinen Littoisten kylä.\n\nEnsimmäisenä rakennettiin työläisille asuinkasarmi pienelle kummulle aivan järven rannalle. Talo sai nimekseen Törölä, koska se törötti ylhäisessä yksinäisyydessään kumpunsa päällä.\n\nMutta olisikohan jo silloin Törölän tonttu muuttanut talon kivijalkaan? Ehkäpä se oli hypännyt Turusta rakentajien hevoskärryyn ja salaa puuhannut itselleen pientä kotipesää Törölän kivijalkaan. Pitäähän jokaisella kunnon työmaalla oma tonttu olla, sellainen joka tonttuilee ja pitää rakentajista huolta.\n\nMene ja tiedä!\n\nSen me nykyiset littoislaiset kuitenkin tiedämme, että vuodesta 2017 lähtien Törölän tonttu on siivonnut ja puunannut oman ovensa edustaa. Näin joulun alla tonttu on jälleen lakaissut porraskiven puhtaaksi ja sytyttänyt jouluvalot ohikulkijoiden iloksi.\n\nJa niin tänäkin vuonna Törölän tonttu toivottaa Littoisten väelle iloista ja leikkisää joulumieltä!\n\nVäliäkö sillä, onko ihminen vai tonttu, jos rinnassa on sydän eikä pelkkä monttu. ❤️",
     endDay: 25,
     lat: 60.450787,
     lng: 22.402164
