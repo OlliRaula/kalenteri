@@ -6,7 +6,8 @@
 window.LOCATIONS = [
   {
     day: 1,
-    description: "Tervetuloa taas nauttimaan joulun odotuksesta meidän pihalle ! Portin toisella puolella löytyy pieni jouluvalo polku ☺️❤️✨",
+    image: "1.jpg",
+    description: "Tervetuloa taas nauttimaan joulun odotuksesta meidän pihallemme! Portin toiselta puolelta löytyy pieni jouluvalopolku. ☺️❤️✨",
     lat: 60.449641,
     lng: 22.403174
   },
