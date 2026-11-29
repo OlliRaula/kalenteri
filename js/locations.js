@@ -149,4 +149,11 @@ window.LOCATIONS = [
     lat: 60.448801,
     lng: 22.369287
   },
+  {
+    day: 22,
+    description: "Muokkaan kuvauksen, kun idea tarkentuu",
+    endDay: 26,
+    lat: 60.458775,
+    lng: 22.418112
+  },
 ];
