@@ -122,6 +122,7 @@ window.LOCATIONS = [
   },
   {
     day: 8,
+    image: "8.jpg",
     description: "Lennä Sibeliuksen siivin yli Tehtaanmäen. Hyvää suomalaisen musiikin päivää!",
     endDay: 25,
     lat: 60.450157,
