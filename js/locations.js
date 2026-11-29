@@ -158,4 +158,11 @@ window.LOCATIONS = [
     lat: 60.458775,
     lng: 22.418112
   },
+  {
+    day: 16,
+    description: "Tule kurkkaamaan mitä tonttu touhuaa puiden oksien siimeksessä :)",
+    endDay: 28,
+    lat: 60.449916,
+    lng: 22.379701
+  },
 ];
