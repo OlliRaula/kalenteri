@@ -1,0 +1,125 @@
+// Photo-clue trail: for each step show a photo, then (on request) a map with the
+// correct place and the visitor's own live position. The visitor judges for
+// themselves whether they are in the right place; nothing is checked automatically.
+(function () {
+  'use strict';
+
+  const steps = window.KUVASUNNISTUS_STEPS;
+  const IMG_DIR = 'img/';
+
+  const el = {
+    progress: document.getElementById('progress'),
+    stepView: document.getElementById('stepView'),
+    photo: document.getElementById('photo'),
+    showMap: document.getElementById('showMap'),
+    mapBlock: document.getElementById('mapBlock'),
+    geoNote: document.getElementById('geoNote'),
+    next: document.getElementById('next'),
+    done: document.getElementById('done'),
+  };
+
+  let index = 0;
+  let map = null;
+  let targetMarker = null;
+  let userMarker = null;
+  let watchId = null;
+
+  const targetIcon = L.divIcon({
+    html: '<div style="font-size: 32px;">📍</div>',
+    className: 'christmas-tree-marker',
+    iconSize: [32, 32],
+    iconAnchor: [16, 32],
+  });
+
+  function stopWatching() {
+    if (watchId !== null) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+    }
+  }
+
+  function showStep() {
+    const step = steps[index];
+    el.progress.textContent = `Kohta ${index + 1} / ${steps.length}`;
+    el.photo.src = IMG_DIR + step.image;
+    el.photo.alt = `Kuvasunnistus, kohta ${index + 1}`;
+    el.showMap.hidden = false;
+    el.mapBlock.hidden = true;
+    el.next.hidden = true;
+    el.geoNote.textContent = '';
+    stopWatching();
+    if (userMarker) {
+      userMarker.remove();
+      userMarker = null;
+    }
+  }
+
+  function fitToBoth() {
+    const points = [targetMarker.getLatLng()];
+    if (userMarker) points.push(userMarker.getLatLng());
+    if (points.length === 1) {
+      map.setView(points[0], 17);
+    } else {
+      map.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 18 });
+    }
+  }
+
+  function onPosition(pos) {
+    const latlng = [pos.coords.latitude, pos.coords.longitude];
+    if (userMarker) {
+      userMarker.setLatLng(latlng);
+    } else {
+      userMarker = L.circleMarker(latlng, {
+        radius: 9, color: '#fff', weight: 3, fillColor: '#2b6cb0', fillOpacity: 1,
+      }).addTo(map);
+      fitToBoth(); // only fit once, so the map does not jump while walking
+    }
+  }
+
+  function onPositionError() {
+    el.geoNote.textContent = 'Sijaintiasi ei saatu käyttöön. Kartalta näkyy silti oikea paikka.';
+  }
+
+  function openMap() {
+    const step = steps[index];
+    el.showMap.hidden = true;
+    el.mapBlock.hidden = false;
+    el.next.hidden = false;
+    el.next.textContent = index === steps.length - 1 ? 'Valmis!' : 'Seuraava';
+
+    if (!map) {
+      map = L.map('map');
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19,
+      }).addTo(map);
+    }
+    map.invalidateSize(); // the container was hidden when the map was created
+    if (targetMarker) targetMarker.remove();
+    targetMarker = L.marker([step.lat, step.lng], { icon: targetIcon }).addTo(map);
+    fitToBoth();
+
+    if ('geolocation' in navigator) {
+      watchId = navigator.geolocation.watchPosition(onPosition, onPositionError, { enableHighAccuracy: true });
+    } else {
+      onPositionError();
+    }
+  }
+
+  function advance() {
+    stopWatching();
+    if (index === steps.length - 1) {
+      el.stepView.hidden = true;
+      el.progress.hidden = true;
+      el.done.hidden = false;
+      return;
+    }
+    index += 1;
+    showStep();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  el.showMap.addEventListener('click', openMap);
+  el.next.addEventListener('click', advance);
+  showStep();
+})();

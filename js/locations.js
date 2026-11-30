@@ -19,6 +19,13 @@ window.LOCATIONS = [
     lng: 22.402164
   },
   {
+    day: 3,
+    description: "Luukun 3 teksti tulee tähän myöhemmin.\n\n<a href=\"kuvasunnistus.html\">Aloita kuvasunnistus →</a>",
+    endDay: 24,
+    lat: 60.450021,
+    lng: 22.404763
+  },
+  {
     day: 4,
     image: "4.jpg",
     description: "Tervetuloa kaikki kurkistamaan, missä nämä pienet joulutyypit oikein asustaa! ❤️\n\nHeidän oma pieni joulukotinsa löytyy portin pielestä. Siellä riittää joulun taikaa, iloa ja pieniä yllätyksiä. Tulkaahan kurkistamaan! 🐭🎅🏻🎄",
