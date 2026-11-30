@@ -92,6 +92,10 @@
     el.geoNote.textContent = 'Sijaintiasi ei saatu käyttöön. Kartalta näkyy silti oikea paikka.';
   }
 
+  function scrollToBottom() {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  }
+
   // Show the map with a pin at the target and the visitor's live position, in the
   // given slot, and scroll to the bottom so the map and the button below it are in view.
   function openMap(target, slot, note) {
@@ -116,7 +120,7 @@
     } else {
       onPositionError();
     }
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    scrollToBottom();
   }
 
   function openStepMap() {
@@ -148,7 +152,16 @@
     const state = index === steps.length - 1 ? { done: true } : { index: index + 1 };
     window.history.pushState(null, '', lib.stateToSearch(state));
     render(state);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The middle steps (not the first, not the last) scroll to the bottom so the photo
+    // and its button are both in view; the photo's height is only known once it has loaded.
+    const isMiddleStep = !state.done && state.index > 0 && state.index < steps.length - 1;
+    if (!isMiddleStep) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (el.photo.complete) {
+      scrollToBottom();
+    } else {
+      el.photo.addEventListener('load', scrollToBottom, { once: true });
+    }
   }
 
   el.showMap.addEventListener('click', openStepMap);
