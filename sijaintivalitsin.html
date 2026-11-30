@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sijaintivalitsin – Littoisten Lumoava Joulukalenteri</title>
+  <link rel="stylesheet" href="css/style.css?v=202511293">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>📍 Sijaintivalitsin</h1>
+    <p>Klikkaa karttaa kohdan järjestyksessä. Kopioi tulos ja liitä se tiedostoon <code>js/kuvasunnistus-steps.js</code>.</p>
+  </header>
+
+  <main>
+    <section class="map-section">
+      <div id="map"></div>
+    </section>
+    <section class="list-section">
+      <label>Kuvan tiedostonimi (kaikille riveille): <input id="image" type="text" value="default.png"></label>
+      <p>
+        <button id="undo" type="button">Poista viimeinen</button>
+        <button id="clear" type="button">Tyhjennä</button>
+        <button id="copy" type="button">Kopioi</button>
+        <span id="status" role="status"></span>
+      </p>
+      <textarea id="output" rows="8" readonly style="width:100%;font-family:monospace"></textarea>
+    </section>
+  </main>
+
+  <script src="js/sijainti-lib.js?v=1"></script>
+  <script src="js/sijaintivalitsin.js?v=1"></script>
+</body>
+
+</html>
