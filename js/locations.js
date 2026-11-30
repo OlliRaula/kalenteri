@@ -34,7 +34,7 @@ window.LOCATIONS = [
   },
   {
     day: 10,
-    description: "Nallemökin joulu",
+    description: "Joulukalenteriluukku numero 10 avautuu. Nallevaari sukulaisineen ja ystävineen on saapunut tänäkin vuonna viettämään perinteistä joulujuhlaansa upouuteen Verkatehtaan leikkimökkiin. Tulehan kyläilemään!\n\nUudet Nallemökin rakentajat lähettävät rakkaita jouluterveisiä idean alkuperäiskehittäjälle Sarille 🧸🎄 ❤️\n\n***\n\nNallevaari asustelee\nkomeassa talossa.\nYstävineen puuhastelee\nNallemetsän reunassa\n\nNallet puuhaa pesässä\nja joulu on jo ovella,\nnalletalon keittiössä\nkotoinen on tunnelma\n\nNalletalon keittiössä\nkoko perhe touhuaa.\nPullat, kakut, piirakat,\nmaistuviksi ne ahertaa.\n\nKeittiössä tuoksuu kaneli,\ninkivääri ja manteli,\näiti kaulii taikinaa,\nkohta pipareita saa.\n\nJoulutorin myyjäiskojuista\nnallet hankkii joulun herkkuja.\nSaatavana on piparkakkutaloja,\ntinasotilaita ja muita leluja.\n\nMyyjäisistä hankitaan myös\nmonenlaista ruokaa.\nHyvältä maistuu, vatsa kasvaa\nNallevaari huokaa.\n\nJuhlakutsun postipoika\nnalletaloon toi.\nPukeudutaan pikkujouluun\nniin hienoiksi kuin vain voi.\n\nKaikki väki saapuu mukaan\npikkujoulun viettoon tupaan.\nOnpa hauskat kinkerit,\nglögissä rusinat ja mantelit.\n\nVanhaa joulunäytelmää\nnallekarhut esittää.\nKruunut päässä kallellaan\ntässä nyt me laulellaan.\n\nJouluseimi kuuluu asiaan,\nsiten pääsee joulutunnelmaan.\nNallet esittää Josefia ja Mariaa,\nkoira ja lampaat kaapii lattiaa.\n\nNallekuoro myös esiintyy\nja yleisö on innoissaan.\nJoulunutut on heillä päällä\nja joululauluja lauletaan.\n\n(runo: Birgit Ahokas)",
     lat: 60.449963,
     lng: 22.40371
   },
