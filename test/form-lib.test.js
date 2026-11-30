@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const LS = String.fromCharCode(0x2028);
 const PS = String.fromCharCode(0x2029);
 
-const { takenDays, freeDays, sanitizeDescription, flattenComment, roundCoord, buildSnippet, descriptionToEditorHtml, editorHtmlToDescription } = require('../js/form-lib.js');
+const { takenDays, freeDays, sanitizeDescription, flattenComment, roundCoord, buildSnippet, descriptionToEditorHtml, editorHtmlToDescription, buildDiff } = require('../js/form-lib.js');
 
 // Evaluate a snippet as JS the way pasting it into the locations array would.
 function evalSnippet(snippet) {
@@ -156,5 +156,26 @@ describe('takenDays', () => {
 describe('freeDays', () => {
   it('returns days in 1..total without a luukku', () => {
     assert.deepEqual(freeDays([{ day: 2 }, { day: 0 }, { day: 4 }], 5), [1, 3, 5]);
+  });
+});
+
+describe('buildDiff', () => {
+  const base = { description: 'a', previewDescription: '', endDay: null, lat: 60.1, lng: 22.2, newImage: false };
+
+  it('is empty when nothing changed', () => {
+    assert.equal(buildDiff(base, { ...base }), '');
+  });
+
+  it('ignores coordinate noise below 6 decimals', () => {
+    assert.equal(buildDiff(base, { ...base, lat: 60.1000001 }), '');
+  });
+
+  it('lists each changed field as - old / + new', () => {
+    const diff = buildDiff(base, { ...base, description: 'b', endDay: 12 });
+    assert.equal(diff, 'description:\n- a\n+ b\n\nendDay:\n- (tyhjä)\n+ 12');
+  });
+
+  it('mentions a new image', () => {
+    assert.match(buildDiff(base, { ...base, newImage: true }), /image:/);
   });
 });

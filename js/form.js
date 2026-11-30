@@ -3,7 +3,7 @@
   'use strict';
 
   const { renderCard } = window.CalendarCard;
-  const { takenDays, freeDays, descriptionToEditorHtml, editorHtmlToDescription, buildSnippet } = window.FormLib;
+  const { takenDays, freeDays, descriptionToEditorHtml, editorHtmlToDescription, buildSnippet, buildDiff } = window.FormLib;
 
   const ENDPOINT = 'https://api.web3forms.com/submit';
   const ACCESS_KEY = '212871f3-7df2-4fd7-b65d-3358700e818c';
@@ -23,6 +23,8 @@
     ? window.LOCATIONS.find(loc => loc.day === parseInt(params.get('day'), 10))
     : null;
 
+  // Edit mode only: the values as the form first shows them, used to detect and describe changes.
+  let original = null;
   const state = { lat: null, lng: null, imageDataUrl: null };
   let busy = false;
   let photoToken = 0;
@@ -64,6 +66,26 @@
     $('previewDescription').innerHTML = descriptionToEditorHtml(existing.previewDescription);
     $('endDay').min = String(existing.day);
     $('endDay').value = Number.isInteger(existing.endDay) ? String(existing.endDay) : '';
+    // Read the texts back through the editor so the baseline matches what readText() will return later
+    original = {
+      description: readText('description'),
+      previewDescription: readText('previewDescription'),
+      endDay: Number.isInteger(existing.endDay) ? existing.endDay : null,
+      lat: existing.lat,
+      lng: existing.lng
+    };
+  }
+
+  // Edit mode: what the user has changed compared to the stored luukku ('' = nothing).
+  function editDiff() {
+    return buildDiff(original, {
+      description: readText('description'),
+      previewDescription: readText('previewDescription'),
+      endDay: readEndDay(),
+      lat: state.lat,
+      lng: state.lng,
+      newImage: Boolean(state.imageDataUrl)
+    });
   }
 
   // Blank or an invalid number means "only on the day itself"
@@ -163,6 +185,7 @@
     const endDayProblem = endDayMessage();
     if (endDayProblem) add('endDay', endDayProblem);
     if (state.lat === null) add('location', 'Valitse sijainti kartalta.');
+    if (isEdit && state.lat !== null && editDiff() === '') add(null, 'Et ole tehnyt muutoksia.');
     if (!isEdit) {
       if (!$('name').value.trim()) add('name', 'Täytä nimi.');
       if (!$('email').value.trim()) add('email', 'Täytä sähköposti.');
@@ -308,6 +331,8 @@
       ['name', 'email', 'phone'].forEach(field => formData.set(field, ' '));
     }
     formData.set('snippet', snippet);
+    // Only for the administrator: shows up as an extra field in the email
+    if (isEdit) formData.set('diff', editDiff());
     if (state.imageDataUrl) formData.set('image', state.imageDataUrl);
 
     try {

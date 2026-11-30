@@ -98,6 +98,24 @@
     return `{\n${lines.join('\n')}\n},`;
   }
 
+  // Human-readable "- old / + new" lines for every field that differs between two edit states
+  // ({ description, previewDescription, endDay (number or null), lat, lng, newImage (boolean) }).
+  // Returns '' when nothing changed, so it also answers "was anything edited at all?".
+  function buildDiff(before, after) {
+    const show = value => (value === null || value === undefined || value === '' ? '(tyhjä)' : String(value));
+    const sections = [];
+    const compare = (label, oldValue, newValue) => {
+      if (oldValue !== newValue) sections.push(`${label}:\n- ${show(oldValue)}\n+ ${show(newValue)}`);
+    };
+    compare('description', before.description, after.description);
+    compare('previewDescription', before.previewDescription, after.previewDescription);
+    compare('endDay', before.endDay, after.endDay);
+    compare('lat', roundCoord(before.lat), roundCoord(after.lat));
+    compare('lng', roundCoord(before.lng), roundCoord(after.lng));
+    if (after.newImage) sections.push('image:\n+ uusi kuva liitetty');
+    return sections.join('\n\n');
+  }
+
   // Sorted, de-duplicated list of real day numbers (placeholder day 0 and invalid values are skipped).
   function takenDays(locations) {
     const days = locations.map(loc => loc.day).filter(day => Number.isInteger(day) && day > 0);
@@ -114,5 +132,5 @@
     return free;
   }
 
-  return { takenDays, freeDays, descriptionToEditorHtml, editorHtmlToDescription, sanitizeDescription, flattenComment, roundCoord, buildSnippet };
+  return { takenDays, freeDays, descriptionToEditorHtml, editorHtmlToDescription, sanitizeDescription, flattenComment, roundCoord, buildSnippet, buildDiff };
 });
