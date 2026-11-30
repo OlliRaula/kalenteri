@@ -6,6 +6,7 @@
 
   const steps = window.KUVASUNNISTUS_STEPS;
   const lib = window.KuvasunnistusLib;
+  const bonus = window.KUVASUNNISTUS_BONUS;
   const IMG_DIR = 'img/';
 
   const el = {
@@ -14,6 +15,10 @@
     photo: document.getElementById('photo'),
     showMap: document.getElementById('showMap'),
     mapBlock: document.getElementById('mapBlock'),
+    mapNote: document.getElementById('mapNote'),
+    stepMapSlot: document.getElementById('stepMapSlot'),
+    bonusMapSlot: document.getElementById('bonusMapSlot'),
+    showBonusMap: document.getElementById('showBonusMap'),
     geoNote: document.getElementById('geoNote'),
     next: document.getElementById('next'),
     done: document.getElementById('done'),
@@ -39,20 +44,26 @@
     }
   }
 
+  // Hide the map and forget the visitor's position; the map block goes back to the
+  // step view, since the final screen borrows it too.
+  function resetMap() {
+    stopWatching();
+    if (userMarker) {
+      userMarker.remove();
+      userMarker = null;
+    }
+    el.mapBlock.hidden = true;
+    el.geoNote.textContent = '';
+    el.stepMapSlot.appendChild(el.mapBlock);
+  }
+
   function showStep() {
     const step = steps[index];
     el.progress.textContent = `Kohta ${index + 1} / ${steps.length}`;
     el.photo.src = IMG_DIR + step.image;
     el.photo.alt = `Kuvasunnistus, kohta ${index + 1}`;
     el.showMap.hidden = false;
-    el.mapBlock.hidden = true;
     el.next.hidden = true;
-    el.geoNote.textContent = '';
-    stopWatching();
-    if (userMarker) {
-      userMarker.remove();
-      userMarker = null;
-    }
   }
 
   function fitToBoth() {
@@ -81,12 +92,12 @@
     el.geoNote.textContent = 'Sijaintiasi ei saatu käyttöön. Kartalta näkyy silti oikea paikka.';
   }
 
-  function openMap() {
-    const step = steps[index];
-    el.showMap.hidden = true;
+  // Show the map with a pin at the target and the visitor's live position, in the
+  // given slot, and scroll to the bottom so the map and the button below it are in view.
+  function openMap(target, slot, note) {
+    slot.appendChild(el.mapBlock);
     el.mapBlock.hidden = false;
-    el.next.hidden = false;
-    el.next.textContent = index === steps.length - 1 ? 'Valmis!' : 'Seuraava';
+    el.mapNote.textContent = note;
 
     if (!map) {
       map = L.map('map');
@@ -95,9 +106,9 @@
         maxZoom: 19,
       }).addTo(map);
     }
-    map.invalidateSize(); // the container was hidden when the map was created
+    map.invalidateSize(); // the container was hidden or moved
     if (targetMarker) targetMarker.remove();
-    targetMarker = L.marker([step.lat, step.lng], { icon: targetIcon }).addTo(map);
+    targetMarker = L.marker([target.lat, target.lng], { icon: targetIcon }).addTo(map);
     fitToBoth();
 
     if ('geolocation' in navigator) {
@@ -105,11 +116,25 @@
     } else {
       onPositionError();
     }
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  }
+
+  function openStepMap() {
+    el.showMap.hidden = true;
+    el.next.hidden = false;
+    el.next.textContent = index === steps.length - 1 ? 'Valmis!' : 'Seuraava';
+    openMap(steps[index], el.stepMapSlot, '📍 on oikea paikka, sininen pallo olet sinä.');
+  }
+
+  function openBonusMap() {
+    el.showBonusMap.hidden = true;
+    openMap(bonus, el.bonusMapSlot, '📍 on jouluhedelmän paikka, sininen pallo olet sinä.');
   }
 
   // Show the given state ({ index } or { done: true }) without touching the address
   function render(state) {
-    stopWatching();
+    resetMap();
+    el.showBonusMap.hidden = false;
     el.done.hidden = !state.done;
     el.stepView.hidden = Boolean(state.done);
     el.progress.hidden = Boolean(state.done);
@@ -126,7 +151,8 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  el.showMap.addEventListener('click', openMap);
+  el.showMap.addEventListener('click', openStepMap);
+  el.showBonusMap.addEventListener('click', openBonusMap);
   el.next.addEventListener('click', advance);
   window.addEventListener('popstate', () => render(lib.parseState(window.location.search, steps.length)));
 

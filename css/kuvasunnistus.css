@@ -42,6 +42,12 @@
   font-size: 0.9rem;
 }
 
+.done .bonus-question {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
 .done h2 {
   font-size: 2.5rem;
   margin: 1rem 0;

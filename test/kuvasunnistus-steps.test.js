@@ -13,4 +13,9 @@ describe('kuvasunnistus steps', () => {
       assert.ok(Number.isFinite(step.lat) && Number.isFinite(step.lng));
     }
   });
+
+  it('has a bonus location with finite coordinates', () => {
+    const bonus = window.KUVASUNNISTUS_BONUS;
+    assert.ok(Number.isFinite(bonus.lat) && Number.isFinite(bonus.lng));
+  });
 });

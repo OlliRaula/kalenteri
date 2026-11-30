@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kuvasunnistus – Littoisten Lumoava Joulukalenteri</title>
   <link rel="stylesheet" href="css/style.css?v=202511293">
-  <link rel="stylesheet" href="css/kuvasunnistus.css?v=1">
+  <link rel="stylesheet" href="css/kuvasunnistus.css?v=2">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -23,11 +23,13 @@
 
       <div id="stepView">
         <img id="photo" class="photo" alt="">
-        <button id="showMap" type="button">Näytä kartalta</button>
-        <div id="mapBlock" hidden>
-          <div id="map"></div>
-          <p class="note">📍 on oikea paikka, sininen pallo olet sinä.</p>
-          <p id="geoNote" class="note" role="status"></p>
+        <button id="showMap" type="button">Näytä kartalla</button>
+        <div id="stepMapSlot">
+          <div id="mapBlock" hidden>
+            <div id="map"></div>
+            <p id="mapNote" class="note"></p>
+            <p id="geoNote" class="note" role="status"></p>
+          </div>
         </div>
         <button id="next" type="button" hidden>Seuraava</button>
       </div>
@@ -35,15 +37,18 @@
       <div id="done" class="done" hidden>
         <h2>🎉 Tadaa! 🎉</h2>
         <p>Löysit kaikki paikat. Hienoa työtä!</p>
+        <p class="bonus-question">Pongasitko jouluhedelmän?</p>
+        <button id="showBonusMap" type="button">Näytä kartalla</button>
+        <div id="bonusMapSlot"></div>
         <p><a href="index.html">Takaisin joulukalenteriin</a></p>
         <div class="confetti" aria-hidden="true"><span style="left:32%;animation-delay:-2.4s">🎄</span><span style="left:18%;animation-delay:-1.5s">⭐</span><span style="left:79%;animation-delay:-1.9s">🎁</span><span style="left:76%;animation-delay:-0.3s">❄️</span><span style="left:3%;animation-delay:-3.6s">🎅</span><span style="left:62%;animation-delay:-1.0s">✨</span><span style="left:31%;animation-delay:-0.8s">🎄</span><span style="left:93%;animation-delay:-1.9s">⭐</span><span style="left:72%;animation-delay:-1.9s">🎁</span><span style="left:83%;animation-delay:-3.4s">❄️</span><span style="left:31%;animation-delay:-2.5s">🎅</span><span style="left:68%;animation-delay:-1.6s">✨</span><span style="left:3%;animation-delay:-2.7s">🎄</span><span style="left:10%;animation-delay:-0.6s">⭐</span><span style="left:77%;animation-delay:-0.2s">🎁</span><span style="left:5%;animation-delay:-3.3s">❄️</span><span style="left:36%;animation-delay:-1.9s">🎅</span><span style="left:94%;animation-delay:-3.7s">✨</span><span style="left:51%;animation-delay:-2.9s">🎄</span><span style="left:56%;animation-delay:-1.6s">⭐</span><span style="left:75%;animation-delay:-1.8s">🎁</span><span style="left:19%;animation-delay:-3.5s">❄️</span><span style="left:14%;animation-delay:-0.1s">🎅</span><span style="left:65%;animation-delay:-0.9s">✨</span></div>
       </div>
     </section>
   </main>
 
-  <script src="js/kuvasunnistus-steps.js?v=9"></script>
+  <script src="js/kuvasunnistus-steps.js?v=10"></script>
   <script src="js/kuvasunnistus-lib.js?v=1"></script>
-  <script src="js/kuvasunnistus.js?v=2"></script>
+  <script src="js/kuvasunnistus.js?v=3"></script>
 </body>
 
 </html>
