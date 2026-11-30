@@ -5,6 +5,7 @@
   'use strict';
 
   const steps = window.KUVASUNNISTUS_STEPS;
+  const lib = window.KuvasunnistusLib;
   const IMG_DIR = 'img/';
 
   const el = {
@@ -106,20 +107,30 @@
     }
   }
 
-  function advance() {
+  // Show the given state ({ index } or { done: true }) without touching the address
+  function render(state) {
     stopWatching();
-    if (index === steps.length - 1) {
-      el.stepView.hidden = true;
-      el.progress.hidden = true;
-      el.done.hidden = false;
-      return;
+    el.done.hidden = !state.done;
+    el.stepView.hidden = Boolean(state.done);
+    el.progress.hidden = Boolean(state.done);
+    if (!state.done) {
+      index = state.index;
+      showStep();
     }
-    index += 1;
-    showStep();
+  }
+
+  function advance() {
+    const state = index === steps.length - 1 ? { done: true } : { index: index + 1 };
+    window.history.pushState(null, '', lib.stateToSearch(state));
+    render(state);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   el.showMap.addEventListener('click', openMap);
   el.next.addEventListener('click', advance);
-  showStep();
+  window.addEventListener('popstate', () => render(lib.parseState(window.location.search, steps.length)));
+
+  const initial = lib.parseState(window.location.search, steps.length);
+  window.history.replaceState(null, '', lib.stateToSearch(initial)); // so a reload stays on this step
+  render(initial);
 })();
