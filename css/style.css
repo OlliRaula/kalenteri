@@ -271,6 +271,17 @@ main {
   line-height: 1.5;
 }
 
+/* In the calendar list only the selected (highlighted) day shows its full
+   text; the other cards cut long descriptions with an ellipsis. The form
+   preview has no .calendar-list wrapper, so it keeps showing everything. */
+.calendar-list .location-card:not(.highlighted-card) .description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 20;
+  line-clamp: 20;
+  overflow: hidden;
+}
+
 /* Christmas Tree Marker */
 .christmas-tree-marker {
   background: none;
