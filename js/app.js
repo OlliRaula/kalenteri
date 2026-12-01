@@ -224,13 +224,9 @@
   }
 
   function moveCardToTop(day) {
-    const listContainer = document.getElementById('locationsList');
-
-    // Remove any existing highlighted card at the top
-    const existingHighlight = listContainer.querySelector('.highlighted-card');
-    if (existingHighlight) {
-      existingHighlight.remove();
-    }
+    // The highlighted card has its own slot above the filter checkbox
+    const slot = document.getElementById('highlightedSlot');
+    slot.replaceChildren();
 
     // Find the location data
     const location = locations.find(loc => loc.day === day);
@@ -251,8 +247,7 @@
     });
 
 
-    // Insert at the top
-    listContainer.insertBefore(highlightedCard, listContainer.firstChild);
+    slot.appendChild(highlightedCard);
   }
 
   function renderLocationsList() {
