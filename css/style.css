@@ -333,6 +333,9 @@ main {
   
   .location-card.highlighted-card .card-content {
     position: relative;
+    /* Desktop sets flex: 1, which in this column layout would stretch the
+       white overlay over the whole image */
+    flex: 0 0 auto;
     padding: 1.5rem;
     padding-top: 3rem;
     background: linear-gradient(to top, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 70%, rgba(255, 255, 255, 0.95) 85%, rgba(255, 255, 255, 0) 100%);
