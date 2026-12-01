@@ -65,7 +65,8 @@
     $('description').innerHTML = descriptionToEditorHtml(existing.description);
     $('previewDescription').innerHTML = descriptionToEditorHtml(existing.previewDescription);
     $('endDay').min = String(existing.day);
-    $('endDay').value = Number.isInteger(existing.endDay) ? String(existing.endDay) : '';
+    // Show the luukku's own day when no end day is stored, so a single-day luukku is visible as such
+    $('endDay').value = String(Number.isInteger(existing.endDay) ? existing.endDay : existing.day);
     // Read the texts back through the editor so the baseline matches what readText() will return later
     original = {
       description: readText('description'),
@@ -88,9 +89,10 @@
     });
   }
 
-  // Blank or an invalid number means "only on the day itself"
+  // Blank, an invalid number, or the luukku's own day (the edit form's displayed default) means "only on the day itself"
   function readEndDay() {
     const value = parseInt($('endDay').value, 10);
+    if (isEdit && value === existing.day) return null;
     return Number.isInteger(value) && $('endDay').checkValidity() ? value : null;
   }
 
