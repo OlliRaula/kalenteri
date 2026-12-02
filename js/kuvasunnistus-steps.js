@@ -1,4 +1,4 @@
-// Kuvasunnistus (luukku 3): the photo clues, in the order they are shown.
+// Valokuvasuunnistus (luukku 3): the photo clues, in the order they are shown.
 // Each step: image (file in img/), lat/lng of the place shown in the photo.
 window.KUVASUNNISTUS_STEPS = [
   { image: 'kuvasunnistus-1.jpg', lat: 60.450344, lng: 22.404911 },

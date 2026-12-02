@@ -61,7 +61,7 @@
     const step = steps[index];
     el.progress.textContent = `Kohta ${index + 1} / ${steps.length}`;
     el.photo.src = IMG_DIR + step.image;
-    el.photo.alt = `Kuvasunnistus, kohta ${index + 1}`;
+    el.photo.alt = `Valokuvasuunnistus, kohta ${index + 1}`;
     el.showMap.hidden = false;
     el.next.hidden = true;
   }

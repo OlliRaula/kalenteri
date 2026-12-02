@@ -22,7 +22,7 @@ window.LOCATIONS = [
   {
     day: 3,
     image: "3.jpg",
-    description: "Luukun 3 teksti tulee tähän myöhemmin.\n\n<a href=\"kuvasunnistus.html\">Aloita kuvasunnistus →</a>\n\n<small>Kuva: <a href=\"https://fi.wikipedia.org/wiki/K%C3%A4ytt%C3%A4j%C3%A4:Kreegah\" target=\"_blank\" rel=\"noopener\">Kreegah</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.fi\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>, rajattu ja skaalattu</small>",
+    description: "Luukun 3 teksti tulee tähän myöhemmin.\n\n<a href=\"kuvasunnistus.html\">Aloita valokuvasuunnistus →</a>\n\n<small>Kuva: <a href=\"https://fi.wikipedia.org/wiki/K%C3%A4ytt%C3%A4j%C3%A4:Kreegah\" target=\"_blank\" rel=\"noopener\">Kreegah</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.fi\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>, rajattu ja skaalattu</small>",
     endDay: 24,
     lat: 60.450021,
     lng: 22.404763
