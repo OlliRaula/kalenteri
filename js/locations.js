@@ -49,6 +49,7 @@ window.LOCATIONS = [
   {
     day: 13,
     description: "Joulupuu.",
+    endDay: 30,
     lat: 60.443157,
     lng: 22.403403
   },
