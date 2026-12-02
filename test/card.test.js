@@ -19,9 +19,11 @@ function legacyParts(location, showPreview) {
   const endNote = !showPreview && Number.isInteger(location.endDay) && location.endDay > location.day
     ? `<div class="end-note">Esillä ${location.endDay}. joulukuuta asti</div>`
     : '';
+  // imageCredit was added later: shown after the description outside preview
+  const credit = !showPreview && location.imageCredit ? `<div class="image-credit">${location.imageCredit}</div>` : '';
   return {
     html: desc.replace(/\n/g, '<br>'),
-    endNote,
+    endNote: credit + endNote,
     img: showPreview ? 'img/default.png' : legacyImagePath(location.image)
   };
 }
@@ -68,6 +70,13 @@ describe('renderCard extras', () => {
       normalize(renderCard({ day: '?', description: 'Hei' })),
       '<div class="location-card" data-day="?"><img src="img/default.png" alt="Luukku ?" class="card-image"><div class="day-badge">?</div><div class="date">joulukuuta 2026</div><div class="description">Hei</div></div>'
     );
+  });
+
+  it('shows the image credit after the description only outside preview', () => {
+    const loc = { day: 3, description: 'a', previewDescription: 'b', imageCredit: 'Kuva: X' };
+    assert.ok(renderCard(loc).includes('</div><div class="image-credit">Kuva: X</div>'));
+    assert.ok(!renderCard(loc, { showPreview: true }).includes('image-credit'));
+    assert.ok(!renderCard({ day: 3, description: 'a' }).includes('image-credit'));
   });
 
   it('adds an end note after the description only for multi-day cards outside preview', () => {
