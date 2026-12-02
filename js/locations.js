@@ -22,7 +22,8 @@ window.LOCATIONS = [
   {
     day: 3,
     image: "3.jpg",
-    description: "<b>📸 Valokuvasuunnistus</b>\n\nTervetuloa jouluiselle valokuvasuunnistukselle verkatehtaan ympäristöön! Lähtöpaikka on merkitty joulukalenterin karttaan. Kun olet lähtöpaikalla, avaa suunnistus tästä linkistä:\n<a href=\"kuvasunnistus.html\">Aloita valokuvasuunnistus →</a>\n\nLinkistä aukeaa ensimmäinen kuva. Kun löydät paikan, josta kuva on otettu, tarkista vastauksesi. Sen jälkeen saat näkyviin seuraavan kuvan, ja suunnistus jatkuu kuva kerrallaan.\n\n🔎 Bonustehtävä: matkan varrelta voi bongata jouluhedelmän. Huomaatko sen?\n\nPimeällä kannattaa ottaa mukaan taskulamppu. Mukavia suunnistushetkiä! ✨\n\n<small>Kuva: <a href=\"https://fi.wikipedia.org/wiki/K%C3%A4ytt%C3%A4j%C3%A4:Kreegah\" target=\"_blank\" rel=\"noopener\">Kreegah</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.fi\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>, rajattu ja skaalattu</small>",
+    description: "<b>📸 Valokuvasuunnistus</b>\n\nTervetuloa jouluiselle valokuvasuunnistukselle verkatehtaan ympäristöön! Lähtöpaikka on merkitty joulukalenterin karttaan. Kun olet lähtöpaikalla, avaa suunnistus tästä linkistä:\n<a href=\"kuvasunnistus.html\">Aloita valokuvasuunnistus →</a>\n\nLinkistä aukeaa ensimmäinen kuva. Kun löydät paikan, josta kuva on otettu, tarkista vastauksesi. Sen jälkeen saat näkyviin seuraavan kuvan, ja suunnistus jatkuu kuva kerrallaan.\n\n🔎 Bonustehtävä: matkan varrelta voi bongata jouluhedelmän. Huomaatko sen?\n\nPimeällä kannattaa ottaa mukaan taskulamppu. Mukavia suunnistushetkiä! ✨",
+    imageCredit: "Kuva: <a href=\"https://fi.wikipedia.org/wiki/K%C3%A4ytt%C3%A4j%C3%A4:Kreegah\" target=\"_blank\" rel=\"noopener\">Kreegah</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.fi\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>, rajattu ja skaalattu",
     endDay: 24,
     lat: 60.450021,
     lng: 22.404763

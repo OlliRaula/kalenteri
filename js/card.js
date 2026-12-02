@@ -27,6 +27,7 @@
   // options.variant: 'list' (default) or 'highlighted' (the card moved to the top)
   // options.showPreview: show previewDescription and the default image
   // options.expired: the day is over, so the highlighted card says it can't be visited anymore
+  // location.imageCredit: optional HTML credit line for the photo, shown under the description
   // options.imageUrl: explicit photo URL (e.g. a data URL) used when not previewing
   function renderCard(location, options) {
     const opts = options || {};
@@ -46,7 +47,9 @@
     // Days people leave up after their date get a note after the description
     const showEnd = !showPreview && Number.isInteger(location.endDay) && location.endDay > day;
     const showExpired = !showPreview && Boolean(opts.expired) && opts.variant === 'highlighted';
-    const desc = `<div class="description">${descriptionHtml}</div>` +
+    // The photo credit sits outside .description so the list view's line clamp can't cut it off
+    const credit = !showPreview && location.imageCredit ? `<div class="image-credit">${location.imageCredit}</div>` : '';
+    const desc = `<div class="description">${descriptionHtml}</div>` + credit +
       (showExpired ? '<div class="end-note">Tämä luukku ei ole enää vierailtavissa</div>' : showEnd ? `<div class="end-note">Esillä ${location.endDay}. joulukuuta asti</div>` : '');
 
     if (opts.variant === 'highlighted') {

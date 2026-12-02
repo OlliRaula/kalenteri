@@ -191,6 +191,13 @@ main {
   padding-bottom: 1.5rem;
 }
 
+.location-card .image-credit {
+  margin-top: -1rem;
+  padding: 0 1.5rem 1.5rem;
+  font-size: 0.8rem;
+  color: #4a5568;
+}
+
 .location-card .end-note {
   margin-top: -1rem;
   padding: 0 1.5rem 1.5rem;
