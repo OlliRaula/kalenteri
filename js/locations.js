@@ -36,12 +36,6 @@ window.LOCATIONS = [
     lng: 22.418273
   },
   {
-    day: 6,
-    description: "Itsenäisyyspäivän luukku ja juhlistus Ison punasen pöydän luona",
-    lat: 60.450747,
-    lng: 22.403054
-  },
-  {
     day: 10,
     description: "Joulukalenteriluukku numero 10 avautuu. Nallevaari sukulaisineen ja ystävineen on saapunut tänäkin vuonna viettämään perinteistä joulujuhlaansa upouuteen Verkatehtaan leikkimökkiin. Tulehan kyläilemään!\n\nUudet Nallemökin rakentajat lähettävät rakkaita jouluterveisiä idean alkuperäiskehittäjälle Sarille 🧸🎄 ❤️\n\n***\n\nNallevaari asustelee\nkomeassa talossa.\nYstävineen puuhastelee\nNallemetsän reunassa\n\nNallet puuhaa pesässä\nja joulu on jo ovella,\nnalletalon keittiössä\nkotoinen on tunnelma\n\nNalletalon keittiössä\nkoko perhe touhuaa.\nPullat, kakut, piirakat,\nmaistuviksi ne ahertaa.\n\nKeittiössä tuoksuu kaneli,\ninkivääri ja manteli,\näiti kaulii taikinaa,\nkohta pipareita saa.\n\nJoulutorin myyjäiskojuista\nnallet hankkii joulun herkkuja.\nSaatavana on piparkakkutaloja,\ntinasotilaita ja muita leluja.\n\nMyyjäisistä hankitaan myös\nmonenlaista ruokaa.\nHyvältä maistuu, vatsa kasvaa\nNallevaari huokaa.\n\nJuhlakutsun postipoika\nnalletaloon toi.\nPukeudutaan pikkujouluun\nniin hienoiksi kuin vain voi.\n\nKaikki väki saapuu mukaan\npikkujoulun viettoon tupaan.\nOnpa hauskat kinkerit,\nglögissä rusinat ja mantelit.\n\nVanhaa joulunäytelmää\nnallekarhut esittää.\nKruunut päässä kallellaan\ntässä nyt me laulellaan.\n\nJouluseimi kuuluu asiaan,\nsiten pääsee joulutunnelmaan.\nNallet esittää Josefia ja Mariaa,\nkoira ja lampaat kaapii lattiaa.\n\nNallekuoro myös esiintyy\nja yleisö on innoissaan.\nJoulunutut on heillä päällä\nja joululauluja lauletaan.\n\n(runo: Birgit Ahokas)",
     lat: 60.449963,
@@ -95,6 +89,15 @@ window.LOCATIONS = [
     previewDescription: "Tule A-rapun eteen kello 18 ja katso ylöspäin! Tonttu ilmestyy parvekkeelle ja jotain tapahtuu. Tapahtuma tarkoitettu ennen kaikkea lapsille.",
     lat: 60.450021,
     lng: 22.404095
+  },
+  {
+    day: 6,
+    image: "6.jpg",
+    description: "Itsenäisyyspäivän luukku. Juhlistamme Itsenäisyyspäivää klo 18 perinteisellä soitto- ja lauluhetkellä Ison Punasen vanhan pöytäryhmän luona. Lämpimästi tervetuloa. Nallepariskunta mukana juhlassa.",
+    previewDescription: "Tervetuloa juhlistamaan Itsenäisyyspäivää klo 18 soiton ja laulun merkeissä Ison Punasen vanhan pöytäryhmän luokse.",
+    endDay: 31,
+    lat: 60.450747,
+    lng: 22.403054
   },
   {
     day: 14,
