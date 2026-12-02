@@ -10,5 +10,4 @@ window.KUVASUNNISTUS_STEPS = [
 ];
 
 // The "jouluhedelmä" spot shown on the final screen.
-// TODO: PLACEHOLDER (the luukku 3 start location); replace with the real location.
-window.KUVASUNNISTUS_BONUS = { lat: 60.450021, lng: 22.404763 };
+window.KUVASUNNISTUS_BONUS = { lat: 60.448669, lng: 22.404053 };
