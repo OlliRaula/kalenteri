@@ -30,12 +30,17 @@
   let userMarker = null;
   let watchId = null;
 
-  const targetIcon = L.divIcon({
-    html: '<div style="font-size: 32px;">📍</div>',
-    className: 'christmas-tree-marker',
-    iconSize: [32, 32],
-    iconAnchor: [16, 32],
-  });
+  function emojiIcon(emoji) {
+    return L.divIcon({
+      html: `<div style="font-size: 32px;">${emoji}</div>`,
+      className: 'christmas-tree-marker',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+    });
+  }
+
+  const stepIcon = emojiIcon('📍');
+  const bonusIcon = emojiIcon('🍍');
 
   function stopWatching() {
     if (watchId !== null) {
@@ -98,7 +103,7 @@
 
   // Show the map with a pin at the target and the visitor's live position, in the
   // given slot, and scroll to the bottom so the map and the button below it are in view.
-  function openMap(target, slot, note) {
+  function openMap(target, slot, note, icon) {
     slot.appendChild(el.mapBlock);
     el.mapBlock.hidden = false;
     el.mapNote.textContent = note;
@@ -112,7 +117,7 @@
     }
     map.invalidateSize(); // the container was hidden or moved
     if (targetMarker) targetMarker.remove();
-    targetMarker = L.marker([target.lat, target.lng], { icon: targetIcon }).addTo(map);
+    targetMarker = L.marker([target.lat, target.lng], { icon }).addTo(map);
     fitToBoth();
 
     if ('geolocation' in navigator) {
@@ -127,12 +132,12 @@
     el.showMap.hidden = true;
     el.next.hidden = false;
     el.next.textContent = index === steps.length - 1 ? 'Valmis!' : 'Seuraava';
-    openMap(steps[index], el.stepMapSlot, '📍 on oikea paikka, sininen pallo olet sinä.');
+    openMap(steps[index], el.stepMapSlot, '📍 on oikea paikka, sininen pallo olet sinä.', stepIcon);
   }
 
   function openBonusMap() {
     el.showBonusMap.hidden = true;
-    openMap(bonus, el.bonusMapSlot, '📍 on jouluhedelmän paikka, sininen pallo olet sinä.');
+    openMap(bonus, el.bonusMapSlot, '🍍 on jouluhedelmän paikka, sininen pallo olet sinä.', bonusIcon);
   }
 
   // Show the given state ({ index } or { done: true }) without touching the address
