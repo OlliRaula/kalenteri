@@ -91,8 +91,8 @@ window.LOCATIONS = [
     image: "5.jpg",
     description: "Tapahtuma tehtaan A-rapun edessä lapsille.",
     previewDescription: "Tule A-rapun eteen kello 18 ja katso ylöspäin! Tonttu ilmestyy parvekkeelle ja jotain tapahtuu. Tapahtuma tarkoitettu ennen kaikkea lapsille.",
-    lat: 60.449484,
-    lng: 22.404888
+    lat: 60.450021,
+    lng: 22.404095
   },
   {
     day: 14,
