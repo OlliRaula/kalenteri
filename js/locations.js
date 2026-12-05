@@ -93,7 +93,7 @@ window.LOCATIONS = [
   },
   {
     day: 6,
-    image: "6.jpg",
+    image: "6-2.jpg",
     description: "Itsenäisyyspäivän luukku. Juhlistamme Itsenäisyyspäivää klo 18 perinteisellä soitto- ja lauluhetkellä Ison Punasen vanhan pöytäryhmän luona. Lämpimästi tervetuloa. Nallepariskunta mukana juhlassa.",
     previewDescription: "Tervetuloa juhlistamaan Itsenäisyyspäivää klo 18 soiton ja laulun merkeissä Ison Punasen vanhan pöytäryhmän luokse.",
     endDay: 31,
