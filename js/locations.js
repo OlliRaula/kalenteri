@@ -102,9 +102,11 @@ window.LOCATIONS = [
   },
   {
     day: 14,
-    description: "Jouluinen teos Valkintiellä.",
-    lat: 60.450828,
-    lng: 22.408262
+    image: "14.jpg",
+    description: "Joulu metsässä kutsuu metsän sammalikkoon satumaiseen joulumaailmaan. Sammaleen, jäkälän, kantojen ja oksien keskeltä voit löytää pienen palan luonnon rauhaa ja joulun lämpöä huokuvan kylän. Siilit valmistautuvat joulunviettoon ja pohtivat, saadaanko joulu valkoinen.\nMitä metsän kasveja löydät?",
+    endDay: 31,
+    lat: 60.45084,
+    lng: 22.408338
   },
   {
     day: 11,
