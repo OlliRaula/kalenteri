@@ -39,11 +39,13 @@ window.LOCATIONS = [
   {
     day: 10,
     description: "Joulukalenteriluukku numero 10 avautuu. Nallevaari sukulaisineen ja ystävineen on saapunut tänäkin vuonna viettämään perinteistä joulujuhlaansa upouuteen Verkatehtaan leikkimökkiin. Tulehan kyläilemään!\n\nUudet Nallemökin rakentajat lähettävät rakkaita jouluterveisiä idean alkuperäiskehittäjälle Sarille 🧸🎄 ❤️",
+    endDay: 24,
     lat: 60.449963,
     lng: 22.40371
   },
   {
     day: 13,
+    image: "13.jpg",
     description: "Joulupuu.",
     endDay: 30,
     lat: 60.443157,
