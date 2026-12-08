@@ -29,6 +29,7 @@
     <form id="dayForm" novalidate>
       <section class="list-section form-section">
         <h2>Luukun tiedot</h2>
+        <p class="hint">Kentät, joissa ei lue &quot;valinnainen&quot;, ovat pakollisia lomaketta lähetettäessä.</p>
 
         <label id="dayGroup">Minä päivänä toivoisit luukun aukenevan? Voit ehdottaa useampaa vaihtoehtoa ja kirjoittaa huomioita.
           <input type="text" id="day" name="day" required maxlength="200">
@@ -38,7 +39,7 @@
         <p id="takenDays"class="hint" hidden></p>
 
         <div class="field">
-          <span class="field-label" id="descriptionLabel">Kuvaus (näkyy yleisölle)</span>
+          <span class="field-label" id="descriptionLabel">Kuvaus (näkyy yleisölle, pakollinen)</span>
           <div class="editor-toolbar"><button type="button" class="bold-btn" data-target="description" title="Lihavoi valittu teksti"><b>B</b> Lihavoi</button></div>
           <div id="description" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="descriptionLabel"></div>
         </div>
@@ -62,10 +63,12 @@
         <p class="hint"><b>Huom:</b> Jätä ennakkoteksti tyhjäksi, jos se ei ole vielä valmis. Muuten teksti tulee heti julkisesti näkyviin.</p>
         <p class="hint"><b>Huom:</b> Suosittelemme jättämään ennakkotekstin pois, ellei luukkuun liity ajankohtaista, aikaan sidottua asiaa (esimerkiksi tapahtuman kellonaika). Yllätykset ovat kivoja, joten annathan vieraille mahdollisuuden yllättyä luukkupäivänä.</p>
 
-        <label>Kuva (valinnainen)
+        <label><span id="photoLabel">Kuva (valinnainen lomaketta ensimmäistä kertaa lähetettäessä)</span>
           <input type="file" id="photo" accept="image/*">
         </label>
         <p id="photoError" class="status error"></p>
+        <p class="hint">Kuvaa ei tarvitse liittää vielä ensimmäiseen lähetykseen, ja sen voi lisätä myöhemmin muokkauslinkin kautta. Luukun lopullisessa versiossa kuva kuitenkin tarvitaan, ja se pitää olla lähetettynä viimeistään kaksi päivää ennen luukun avautumista.</p>
+        <p class="hint"><b>Huom:</b> Lähettäjällä pitää olla oikeus julkaista lähettämänsä kuva ja tekstit kalenterissa. Jos kuva tai teksti on kopioitu netistä tai muualta, tarvitaan siihen tekijän lupa tai sopiva lisenssi (esimerkiksi vapaa Creative Commons -lisenssi, jonka ehdot täytät). Kerro tällaisen kuvan tai tekstin lisenssistä tai luvasta viimeisen osion kommenttikentässä.</p>
       </section>
 
       <section class="map-section">
@@ -103,6 +106,11 @@
         <p id="phoneError" class="field-error" role="alert" hidden></p>
         </div>
 
+        <label>Kommentti ylläpitäjälle (valinnainen)
+          <textarea id="comment" name="comment" rows="4" maxlength="2000"></textarea>
+        </label>
+        <p class="hint">Tätä ei julkaista kalenterissa. Se tulee vain ylläpitäjälle, esimerkiksi toiveita, kysymyksiä tai lisätietoja varten.</p>
+
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;">
 
         <button type="submit" id="submitBtn" class="submit-btn" disabled>Lähetä</button>
@@ -121,7 +129,7 @@
   <script src="js/locations.js?v=40"></script>
   <script src="js/card.js?v=2"></script>
   <script src="js/form-lib.js?v=4"></script>
-  <script src="js/form.js?v=17"></script>
+  <script src="js/form.js?v=19"></script>
 </body>
 
 </html>

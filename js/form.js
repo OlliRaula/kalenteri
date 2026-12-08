@@ -58,6 +58,7 @@
     }
     $('formTitle').textContent = `🎄 Muokkaa luukkua ${existing.day} 🎄`;
     $('formIntro').textContent = 'Muokkaa tietoja, tarkista esikatselu ja lähetä lomake.';
+    $('photoLabel').textContent = 'Kuva';
     $('dayGroup').hidden = true;
     $('dayHint').hidden = true;
     $('contactGroup').hidden = true;
@@ -295,7 +296,9 @@
       `Sähköposti: ${$('email').value.trim()}`,
       `Puhelin: ${$('phone').value.trim()}`
     ].join('\n');
-    $('fallbackText').value = isEdit ? snippet : `${contact}\n\n${snippet}`;
+    const comment = $('comment').value.trim();
+    const commentText = comment ? `\n\nKommentti ylläpitäjälle: ${comment}` : '';
+    $('fallbackText').value = (isEdit ? snippet : `${contact}\n\n${snippet}`) + commentText;
     $('fallback').hidden = false;
   }
 
