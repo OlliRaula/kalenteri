@@ -112,7 +112,9 @@ window.LOCATIONS = [
   },
   {
     day: 11,
-    description: "Päiväkodin ikkuna",
+    image: "11.jpg",
+    description: "Jänöjussin mäenlasku.",
+    previewDescription: "Luukku aukeaa 11.12. klo 8:00.",
     endDay: 18,
     lat: 60.451066,
     lng: 22.414767
