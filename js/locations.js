@@ -53,8 +53,9 @@ window.LOCATIONS = [
   },
   {
     day: 15,
-    description: "<b>Joulumusiikkia parvekkeelta</b>\n\nSaksofonitrio soittaa jouluista musiikkia Verkatehtaan 4. kerroksen parvekkeelta klo 19. Tule sisäpihalle tai vaikka leikkimökin terassille kuuntelemaan!",
-    previewDescription: "Saksofonitrio soittaa joulumusiikkia parvekkeella 15.12. klo 19",
+    image: "15.jpg",
+    description: "<b>Joulumusiikkia parvekkeelta</b>\n\nSaksofonitrio soittaa jouluista musiikkia Verkatehtaan A-rapun 4. kerroksen parvekkeelta klo 19. Tule sisäpihalle tai vaikka leikkimökin terassille kuuntelemaan!",
+    previewDescription: "<b>Joulumusiikkia parvekkeelta</b>\n\nSaksofonitrio soittaa jouluista musiikkia Verkatehtaan A-rapun 4. kerroksen parvekkeelta klo 19. Tule sisäpihalle tai vaikka leikkimökin terassille kuuntelemaan!",
     lat: 60.450167,
     lng: 22.404119
   },
