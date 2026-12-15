@@ -81,7 +81,8 @@ window.LOCATIONS = [
   },
   {
     day: 17,
-    description: "Palomäen päiväkoti toivottaa kaikille iloista joulua!",
+    image: "17.jpg",
+    description: "✨Taivaalla tuikkii tähdet ja kuu, \nPäiväkodin pihassa kimmeltää lasten joulupuu ✨\n\nIloista Joulunaikaa ❣️\nToivottaa Palomäen päiväkodin väki",
     endDay: 31,
     lat: 60.45439,
     lng: 22.411893
