@@ -75,7 +75,9 @@ window.LOCATIONS = [
   },
   {
     day: 18,
-    description: "Asetelma",
+    image: "18.jpg",
+    description: "Enkeli taivaan lausui näin, miks hämmästyitte säikähtäin. Mä suuren ilon ilmoitan, maan kansoille nyt tulevan",
+    endDay: 31,
     lat: 60.454629,
     lng: 22.416976
   },
