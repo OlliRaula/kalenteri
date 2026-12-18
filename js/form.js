@@ -353,6 +353,8 @@
       $('status').className = 'status success';
       $('status').textContent = 'Kiitos! Lomake lähetettiin.';
       Array.from($('dayForm').elements).forEach(el => { el.disabled = true; });
+      $('submitBtn').textContent = 'Lähetetty ✓';
+      $('submitBtn').classList.add('sent');
     } catch (err) {
       $('status').className = 'status error';
       $('status').textContent = `Lähetys epäonnistui (${err.message}). Yritä uudelleen tai kopioi teksti alta.`;

@@ -68,6 +68,12 @@
   cursor: not-allowed;
 }
 
+.submit-btn.sent:disabled {
+  background: #276749;
+  opacity: 1;
+  cursor: default;
+}
+
 .status.error {
   color: #c53030;
 }
