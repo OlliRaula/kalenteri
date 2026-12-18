@@ -163,9 +163,11 @@ window.LOCATIONS = [
   },
   {
     day: 19,
-    description: "Täytän myöhemmin",
-    lat: 60.4502,
-    lng: 22.4112
+    image: "19.jpg",
+    description: "🧺 Tonttujen pyykkipäivä 🧺\n\nJoulu on jo ihan nurkan takana, ja tontut huomasivat, että vaatteet olivat pahasti likaantuneet. Puuro, nokiset savupiiput ja lahjapajan liima olivat sotkun syynä. Eihän pukinkonttia voi kantaa likaisissa vaatteissa! Niinpä tontut laittoivat vettä saaveihin, hieroivat pyykkilautaa ja huuhtelivat kaiken puhtaaksi. Mutta mihin märät pyykit ripustetaan? Tontut katselivat ympärilleen, ja siinähän se oli: talon kylkeen pystytetty remppateline! Nyt tonttujen vaatekerrat kuivuvat raikkaassa talvisäässä. Toivottavasti remppamiehet eivät pahastu!\n\nTule rohkeasti pihan puolelle katsomaan tonttujen pyykkinarua! Montako punaista paitaa löydät? Ja huomasitko, että lakkeja on vain yksi? Kukahan tontuista joutuu nyt odottelemaan paljain päin, että lakki kuivuu? 🎅\n\n✨ Tsekkaa myös erään littoislaistuneen suvun jouluisia piparipuuhia Instagramista: @piparkakkuprojekti 🍪📸\n\nPuhtaita ja iloisia joulunodotuspäiviä toivottavat tontut!",
+    endDay: 31,
+    lat: 60.451518,
+    lng: 22.410146
   },
   {
     day: 21,
